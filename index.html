@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polkadot Academy Study Schedule</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e38cac 0%, #c6b5d8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            color: #66eaa1;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4eaf59 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .week-label {
+            grid-column: 1 / -1;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 20px;
+            padding: 10px 0;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .day-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            min-height: 120px;
+        }
+        
+        .day-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        
+        .day-card.completed {
+            background: #d3f9d8;
+            border-color: #51cf66;
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .day-number {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .day-card.completed .day-number {
+            color: #51cf66;
+        }
+        
+        .complete-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s;
+        }
+        
+        .complete-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .day-card.completed .complete-btn {
+            background: #51cf66;
+        }
+        
+        .day-content {
+            font-size: 0.85em;
+            color: #666;
+        }
+        
+        .video-count {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .day-card.completed .video-count {
+            color: #51cf66;
+        }
+        
+        .module {
+            margin-bottom: 30px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .module-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .module-content {
+            padding: 15px;
+        }
+        
+        .video-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .video-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .video-name {
+            flex: 1;
+            font-size: 0.95em;
+        }
+        
+        .status-btn {
+            padding: 6px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: all 0.2s;
+            margin-left: 10px;
+        }
+        
+        .status-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .watch {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .rewatch {
+            background: #ffd93d;
+            color: #333;
+        }
+        
+        .watched {
+            background: #51cf66;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .modal-video-list {
+            list-style: none;
+        }
+
+        .modal-video-item {
+            padding: 10px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .modal-video-item.lecture {
+            border-left-color: #ff6b6b;
+            background: #fff5f5;
+        }
+
+        .modal-video-time {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Polkadot Blockchain Academy</h1>
+        <p style="color: #666; margin-bottom: 20px;">Your 6-Week Study Plan</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0%</div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number" id="daysCompleted">0</div>
+                <div class="stat-label">Days Completed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="videosWatched">0</div>
+                <div class="stat-label">Videos Watched</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="hoursSpent">0</div>
+                <div class="stat-label">Hours Studied</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">30</div>
+                <div class="stat-label">Total Days</div>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab active" onclick="app.switchTab('calendar')">📅 Calendar</button>
+            <button class="tab" onclick="app.switchTab('tracker')">📋 Module Tracker</button>
+        </div>
+
+        <div id="calendarTab" class="tab-content active">
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <div id="trackerTab" class="tab-content">
+            <div id="modules"></div>
+        </div>
+    </div>
+
+    <div id="dayModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Day 1</div>
+                <button class="close-btn" onclick="app.closeModal()">&times;</button>
+            </div>
+            <ul class="modal-video-list" id="modalVideoList"></ul>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // DATA MODULE - All course data centralized
+        // ========================================
+ 
+        let DATA = null;
+
+        async function loadData() {
+            try {
+                const response = await fetch('data.json');
+                DATA = await response.json();
+                app.init();
+            } catch (error) {
+                console.error('Error loading data:', error);
+            }
+        }
+
+        loadData();
+
+        // ========================================
+        // UTILITY FUNCTIONS - Reusable helpers
+        // ========================================
+        const utils = {
+            isLiveLecture(videoTitle) {
+                return videoTitle.includes('LIVE LECTURE');
+            },
+
+            getEstimatedTime(videos) {
+                const hasLecture = videos.some(this.isLiveLecture);
+                return hasLecture ? '~50 min' : '~1 hour';
+            },
+
+            getVideoTime(videoTitle) {
+                return this.isLiveLecture(videoTitle) ? '~50 minutes' : '~4 minutes';
+            },
+
+            calculatePercentage(part, total) {
+                return Math.round((part / total) * 100);
+            },
+
+            getNextStatus(currentStatus) {
+                const statusCycle = {
+                    'watch': 'rewatch',
+                    'rewatch': 'watched',
+                    'watched': 'watch'
+                };
+                return statusCycle[currentStatus];
+            },
+
+            getStatusLabel(status) {
+                const labels = {
+                    'watch': 'To Watch',
+                    'rewatch': 'Rewatch',
+                    'watched': 'Watched ✓'
+                };
+                return labels[status];
+            }
+        };
+
+        // ========================================
+        // STATE MANAGEMENT - App state
+        // ========================================
+        const state = {
+            completedDays: {},
+            currentTab: 'calendar'
+        };
+
+        // ========================================
+        // DOM UTILITIES - DOM manipulation helpers
+        // ========================================
+        const dom = {
+            get(id) {
+                return document.getElementById(id);
+            },
+
+            getAll(selector) {
+                return document.querySelectorAll(selector);
+            },
+
+            create(tag, className = '', innerHTML = '') {
+                const el = document.createElement(tag);
+                if (className) el.className = className;
+                if (innerHTML) el.innerHTML = innerHTML;
+                return el;
+            }
+        };
+
+        // ========================================
+        // CALENDAR MODULE - Calendar functionality
+        // ========================================
+        const calendar = {
+            render() {
+                const grid = dom.get('calendarGrid');
+                grid.innerHTML = '';
+
+                let currentWeek = 0;
+                DATA.schedule.forEach(day => {
+                    if (day.week !== currentWeek) {
+                        currentWeek = day.week;
+                        const weekLabel = dom.create('div', 'week-label', `Week ${day.week}`);
+                        grid.appendChild(weekLabel);
+                    }
+
+                    grid.appendChild(this.createDayCard(day));
+                });
+            },
+
+            createDayCard(day) {
+                const card = dom.create('div', 'day-card');
+                const isCompleted = state.completedDays[day.day];
+                
+                if (isCompleted) card.classList.add('completed');
+
+                const isLecture = utils.isLiveLecture(day.videos[0]);
+                const videoCount = day.videos.length;
+                const estimatedTime = utils.getEstimatedTime(day.videos);
+
+                card.innerHTML = `
+                    <div class="day-header">
+                        <div class="day-number">Day ${day.day}</div>
+                        <button class="complete-btn" onclick="app.toggleDay(${day.day})">${isCompleted ? '✓' : '○'}</button>
+                    </div>
+                    <div class="day-content">
+                        <div class="video-count">${videoCount} video${videoCount > 1 ? 's' : ''}</div>
+                        <div>${estimatedTime}</div>
+                        ${isLecture ? '<div style="color: #ff6b6b; font-weight: bold; margin-top: 5px;">📺 Live Lecture</div>' : ''}
+                    </div>
+                `;
+
+                card.onclick = (e) => {
+                    if (!e.target.classList.contains('complete-btn')) {
+                        modal.show(day);
+                    }
+                };
+
+                return card;
+            }
+        };
+
+        // ========================================
+        // MODAL MODULE - Modal functionality
+        // ========================================
+        const modal = {
+            show(day) {
+                dom.get('modalTitle').textContent = `Day ${day.day} - Week ${day.week}`;
+                
+                const list = dom.get('modalVideoList');
+                list.innerHTML = '';
+
+                day.videos.forEach(video => {
+                    const li = dom.create('li', 'modal-video-item');
+                    if (utils.isLiveLecture(video)) {
+                        li.classList.add('lecture');
+                    }
+
+                    const videoTime = utils.getVideoTime(video);
+                    li.innerHTML = `
+                        <div>${video.replace(' (LIVE LECTURE 50min)', '')}</div>
+                        <div class="modal-video-time">${videoTime}</div>
+                    `;
+                    list.appendChild(li);
+                });
+
+                dom.get('dayModal').classList.add('active');
+            },
+
+            close() {
+                dom.get('dayModal').classList.remove('active');
+            }
+        };
+
+        // ========================================
+        // TRACKER MODULE - Module tracker functionality
+        // ========================================
+        const tracker = {
+            render() {
+                const container = dom.get('modules');
+                container.innerHTML = '';
+
+                DATA.modules.forEach((module, moduleIndex) => {
+                    container.appendChild(this.createModule(module, moduleIndex));
+                });
+            },
+
+            createModule(module, moduleIndex) {
+                const moduleDiv = dom.create('div', 'module');
+                const header = dom.create('div', 'module-header', module.name);
+                const content = dom.create('div', 'module-content');
+
+                module.videos.forEach((video, videoIndex) => {
+                    content.appendChild(this.createVideoItem(video, moduleIndex, videoIndex));
+                });
+
+                moduleDiv.appendChild(header);
+                moduleDiv.appendChild(content);
+                return moduleDiv;
+            },
+
+            createVideoItem(video, moduleIndex, videoIndex) {
+                const item = dom.create('div', 'video-item');
+                const name = dom.create('div', 'video-name', video.name);
+                const btn = dom.create('button', `status-btn ${video.status}`, utils.getStatusLabel(video.status));
+
+                btn.onclick = () => this.toggleStatus(moduleIndex, videoIndex);
+
+                item.appendChild(name);
+                item.appendChild(btn);
+                return item;
+            },
+
+            toggleStatus(moduleIndex, videoIndex) {
+                const video = DATA.modules[moduleIndex].videos[videoIndex];
+                video.status = utils.getNextStatus(video.status);
+                this.render();
+            }
+        };
+
+        // ========================================
+        // STATS MODULE - Statistics calculation
+        // ========================================
+        const stats = {
+            update() {
+                const daysComplete = Object.values(state.completedDays).filter(v => v).length;
+                const hoursComplete = daysComplete;
+                const videosComplete = this.calculateVideosWatched();
+
+                dom.get('daysCompleted').textContent = daysComplete;
+                dom.get('videosWatched').textContent = videosComplete;
+                dom.get('hoursSpent').textContent = hoursComplete;
+
+                this.updateProgressBar(daysComplete, 30);
+            },
+
+            calculateVideosWatched() {
+                let count = 0;
+                for (let day = 1; day <= 30; day++) {
+                    if (state.completedDays[day]) {
+                        const dayData = DATA.schedule.find(d => d.day === day);
+                        if (dayData) count += dayData.videos.length;
+                    }
+                }
+                return count;
+            },
+
+            updateProgressBar(completed, total) {
+                const percentage = utils.calculatePercentage(completed, total);
+                const bar = dom.get('progressBar');
+                bar.style.width = percentage + '%';
+                bar.textContent = percentage + '%';
+            }
+        };
+
+        // ========================================
+        // APP MODULE - Main application controller
+        // ========================================
+        const app = {
+            init() {
+                calendar.render();
+                tracker.render();
+                stats.update();
+                this.setupEventListeners();
+            },
+
+            setupEventListeners() {
+                window.onclick = (event) => {
+                    if (event.target === dom.get('dayModal')) {
+                        modal.close();
+                    }
+                };
+            },
+
+            switchTab(tab) {
+                state.currentTab = tab;
+                
+                dom.getAll('.tab').forEach(t => t.classList.remove('active'));
+                dom.getAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                if (tab === 'calendar') {
+                    dom.getAll('.tab')[0].classList.add('active');
+                    dom.get('calendarTab').classList.add('active');
+                } else {
+                    dom.getAll('.tab')[1].classList.add('active');
+                    dom.get('trackerTab').classList.add('active');
+                }
+            },
+
+            toggleDay(dayNumber) {
+                state.completedDays[dayNumber] = !state.completedDays[dayNumber];
+                calendar.render();
+                stats.update();
+            },
+
+            closeModal() {
+                modal.close();
+            }
+        };
+
+        // Initialize app when DOM is ready
+        app.init();
+    </script>
+</body>
+</html>
